@@ -1,0 +1,12 @@
+docker compose exec db psql -U db_user -d db
+newgrp docker
+db> \l
+db> \dn
+db> \c postgres
+db> \dn
+
+if permission denied for ./postgres
+sudo chgrp -R $USER ./postgres
+sudo chmod -R g+rw|770 ./postgres
+
+airflow credentials: admin | yZZb7s2x7gm7YMpN

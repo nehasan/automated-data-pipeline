@@ -1,0 +1,77 @@
+networks:
+  automated-pipeline:
+    driver: bridge
+
+services:
+  db:
+    container_name: db
+    image: postgres:15
+    volumes:
+      - ./postgres/data:/var/lib/postgresql/data
+      - ./postgres/airflow/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_DB=db
+      - POSTGRES_USER=db_user
+      - POSTGRES_PASSWORD=db_password
+    healthcheck:
+      test: ["CMD-SHELL", "sh -c pg_isready -U db_user -d db"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - automated-pipeline
+
+  airflow:
+    container_name: airflow
+    image: apache/airflow:3.0.0
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./entrypoints/airflow/entrypoint.sh:/opt/airflow/entrypoint.sh
+      - ./src:/opt/airflow/src
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8080:8080"
+    environment:
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@db:5432/airflow_db
+    entrypoint: ['/opt/airflow/entrypoint.sh']
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - automated-pipeline
+  
+  # Not compatible for linux/arm64
+  # dbt:
+  #   container_name: dbt
+  #   image: ghcr.io/dbt-labs/dbt-postgres:1.9.latest
+  #   platform: linux/amd64
+  #   volumes:
+  #     - ./weather_dbt:/usr/app
+  #     - ./.dbt/profiles.yml:/.dbt/profiles.yml
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   networks:
+  #     - automated-pipeline
+  #   command: dbt debug
+
+  dbt:
+    container_name: dbt
+    build: ./dbt
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./dbt/weather_dbt:/app
+      - ./dbt/.dbt:/root/.dbt
+    working_dir: /app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - automated-pipeline
+    
+  
+
+    

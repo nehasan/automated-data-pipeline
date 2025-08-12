@@ -1,0 +1,31 @@
+[0m09:22:21.000094 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1041e08b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105249af0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105249910>]}
+
+
+============================== 09:22:21.005333 | a815f65b-d33f-4595-b850-3f50f2468cfd ==============================
+[0m09:22:21.005333 [info ] [MainThread]: Running with dbt=1.10.7
+[0m09:22:21.005786 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'debug': 'False', 'log_path': 'logs', 'version_check': 'True', 'profiles_dir': '/Users/nahidhasankhan/.dbt', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'introspect': 'True', 'invocation_command': 'dbt init weather_dbt', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True'}
+[0m09:22:21.014804 [info ] [MainThread]: Creating dbt configuration folder at /Users/nahidhasankhan/.dbt
+[0m09:22:21.015959 [debug] [MainThread]: Starter project path: /Users/nahidhasankhan/Projects/DATA_ENGINEERING/automated-data-pipeline/env/lib/python3.9/site-packages/dbt/include/starter_project
+[0m09:22:21.019671 [info ] [MainThread]: 
+Your new dbt project "weather_dbt" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m09:22:21.019912 [info ] [MainThread]: Setting up your profile.
+[0m09:25:17.551365 [info ] [MainThread]: Profile weather_dbt written to /Users/nahidhasankhan/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m09:25:17.960535 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 177.00974, "process_in_blocks": "0", "process_kernel_time": 0.202796, "process_mem_max_rss": "100597760", "process_out_blocks": "0", "process_user_time": 0.725732}
+[0m09:25:17.964035 [debug] [MainThread]: Command `dbt init` succeeded at 09:25:17.963382 after 177.02 seconds
+[0m09:25:17.969001 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1041e08b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104573f70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10550d460>]}
+[0m09:25:17.972141 [debug] [MainThread]: Flushing usage events
+[0m09:25:18.275866 [debug] [MainThread]: An error was encountered while trying to flush usage events

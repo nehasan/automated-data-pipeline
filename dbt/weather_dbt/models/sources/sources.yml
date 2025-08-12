@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: dev
+    database: db
+    tables:
+      - name: raw_weather_data
+        columns:
+          - name: id
+          - name: lat
+          - name: lon
+          - name: city
+          - name: region
+          - name: country
+          - name: time_zone
+          - name: temp_c
+          - name: temp_f
+          - name: wind_mph
+          - name: wind_kph
+          - name: wind_dir
+          - name: pressure_in
+          - name: humidity
+          - name: created_at
+          - name: updated_at
